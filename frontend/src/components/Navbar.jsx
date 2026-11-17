@@ -16,7 +16,7 @@ export function Navbar({ onToggleSidebar }) {
   };
 
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-navy sticky-top shadow-sm py-2.5">
+    <nav className="app-navbar navbar navbar-expand-lg navbar-dark bg-navy sticky-top shadow-sm py-2.5">
       <div className="container-fluid px-3 px-lg-4">
         {/* Mobile menu toggle button */}
         <button
