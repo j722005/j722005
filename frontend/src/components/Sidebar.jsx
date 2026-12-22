@@ -20,6 +20,7 @@ import {
   BarChart2,
   RotateCcw,
   AlertTriangle,
+  Users,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
@@ -124,6 +125,9 @@ export function Sidebar({ isOpen, onClose }) {
           <nav className="nav flex-column gap-1">
             <NavLink to="/admin" className={navItemClass} onClick={onClose}>
               <ShieldCheck size={18} /> Analytics & Revenue
+            </NavLink>
+            <NavLink to="/admin/users" className={navItemClass} onClick={onClose}>
+              <Users size={18} /> Users & Staff
             </NavLink>
             <NavLink to="/admin/bi" className={navItemClass} onClick={onClose}>
               <BarChart2 size={18} className="text-emerald-500" /> Business Intelligence

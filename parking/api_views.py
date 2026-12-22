@@ -11,6 +11,7 @@ from django.utils.dateparse import parse_datetime, parse_date
 from django.http import HttpResponse
 from rest_framework import generics, permissions, serializers, status
 from rest_framework.authtoken.models import Token
+from rest_framework.pagination import PageNumberPagination
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -22,7 +23,7 @@ from .models import (
     MembershipPlan, CustomerMembership, MonthlyPass, LoyaltyProgramConfig,
     LoyaltyAccount, LoyaltyTransaction
 )
-from .permissions import IsOwnerOrStaff, IsStaffOrAdmin
+from .permissions import IsOwnerOrStaff, IsStaffOrAdmin, IsSuperAdmin
 from .pricing_engine import calculate_dynamic_price, get_active_pricing_rule_for_lot
 from .recommendation_engine import get_smart_parking_recommendations
 from .analytics_service import (
@@ -80,6 +81,9 @@ from .membership_loyalty_views import (
 from .serializers import (
     UserSerializer,
     RegisterSerializer,
+    AdminUserSerializer,
+    AdminUserCreateSerializer,
+    AdminUserUpdateSerializer,
     ParkingLotListSerializer,
     ParkingSlotSerializer,
     BookingSerializer,
@@ -168,6 +172,103 @@ class LogoutAPIView(APIView):
     def post(self, request):
         Token.objects.filter(user=request.user).delete()
         return Response({'message': 'Logged out successfully.'})
+
+
+class AdminUserManagementAPIView(APIView):
+    permission_classes = [IsSuperAdmin]
+
+    def get(self, request):
+        users = User.objects.all().order_by('-date_joined', 'username')
+        role = request.query_params.get('role', 'all')
+        account_status = request.query_params.get('status', 'all')
+        search = request.query_params.get('search', '').strip()
+
+        if role not in ('all', 'customer', 'staff', 'admin'):
+            return Response({'message': 'Invalid role filter.'}, status=status.HTTP_400_BAD_REQUEST)
+        if account_status not in ('all', 'active', 'inactive'):
+            return Response({'message': 'Invalid status filter.'}, status=status.HTTP_400_BAD_REQUEST)
+
+        if role == 'customer':
+            users = users.filter(is_staff=False, is_superuser=False)
+        elif role == 'staff':
+            users = users.filter(is_staff=True, is_superuser=False)
+        elif role == 'admin':
+            users = users.filter(is_superuser=True)
+
+        if account_status == 'active':
+            users = users.filter(is_active=True)
+        elif account_status == 'inactive':
+            users = users.filter(is_active=False)
+
+        if search:
+            users = users.filter(
+                models.Q(username__icontains=search)
+                | models.Q(email__icontains=search)
+                | models.Q(first_name__icontains=search)
+                | models.Q(last_name__icontains=search)
+            )
+
+        all_users = User.objects.all()
+        counts = {
+            'total': all_users.count(),
+            'active': all_users.filter(is_active=True).count(),
+            'inactive': all_users.filter(is_active=False).count(),
+            'customers': all_users.filter(is_staff=False, is_superuser=False).count(),
+            'staff': all_users.filter(is_staff=True, is_superuser=False).count(),
+            'admins': all_users.filter(is_superuser=True).count(),
+        }
+
+        paginator = PageNumberPagination()
+        paginator.page_size = 25
+        paginator.page_size_query_param = 'page_size'
+        paginator.max_page_size = 100
+        page = paginator.paginate_queryset(users, request, view=self)
+        return Response({
+            'counts': counts,
+            'count': paginator.page.paginator.count,
+            'next': paginator.get_next_link(),
+            'previous': paginator.get_previous_link(),
+            'results': AdminUserSerializer(page, many=True).data,
+        })
+
+    def post(self, request):
+        serializer = AdminUserCreateSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        user = serializer.save()
+        return Response(AdminUserSerializer(user).data, status=status.HTTP_201_CREATED)
+
+
+class AdminUserDetailAPIView(APIView):
+    permission_classes = [IsSuperAdmin]
+
+    def patch(self, request, pk):
+        user = get_object_or_404(User, pk=pk)
+        if user.is_superuser:
+            return Response(
+                {'message': 'Administrator accounts cannot be changed here.'},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        serializer = AdminUserUpdateSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        changes = serializer.validated_data
+
+        if user.pk == request.user.pk and changes.get('is_active') is False:
+            return Response(
+                {'message': 'You cannot deactivate your own account.'},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        if 'role' in changes:
+            user.is_staff = changes['role'] == 'staff'
+        if 'is_active' in changes:
+            user.is_active = changes['is_active']
+        user.save(update_fields=('is_staff', 'is_active'))
+
+        if not user.is_active:
+            Token.objects.filter(user=user).delete()
+
+        return Response(AdminUserSerializer(user).data, status=status.HTTP_200_OK)
 
 
 # ==============================================================================

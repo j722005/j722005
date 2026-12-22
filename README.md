@@ -15,6 +15,7 @@ by comparing the current time against active bookings in the database."*
 - Booking confirmation page with booking ID
 - "My Bookings" page — pay pending bookings, cancel upcoming ones
 - Staff dashboard: revenue, total bookings, today's bookings, per-lot occupancy %, recent bookings table
+- Admin user management: view account totals, create customer/staff accounts, assign staff access, and deactivate/reactivate accounts while preserving booking and support history
 - Django admin panel to manage lots, slots, bookings, payments
 - Clean, professional Bootstrap 5 UI (no external image dependency, CDN only)
 

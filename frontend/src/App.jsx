@@ -45,6 +45,7 @@ import BusinessIntelligenceDashboard from './pages/BusinessIntelligenceDashboard
 import MyRefundsPage from './pages/MyRefundsPage';
 import AdminRefundsPage from './pages/AdminRefundsPage';
 import AdminDisputesPage from './pages/AdminDisputesPage';
+import AdminUsersPage from './pages/AdminUsersPage';
 
 export function App() {
   return (
@@ -95,6 +96,7 @@ export function App() {
         <Route path="/staff" element={<StaffDashboard />} />
         <Route path="/staff/scan" element={<StaffScannerPage />} />
         <Route path="/admin" element={<AdminDashboard />} />
+        <Route path="/admin/users" element={<AdminUsersPage />} />
         <Route path="/admin/bi" element={<BusinessIntelligenceDashboard />} />
         <Route path="/admin/predictions" element={<DemandPredictionPage />} />
       </Route>
