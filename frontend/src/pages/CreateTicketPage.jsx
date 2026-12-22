@@ -147,7 +147,7 @@ export function CreateTicketPage() {
       <div className="mb-4">
         <Link
           to="/support"
-          className="text-muted text-xs text-decoration-none d-inline-flex align-items-center gap-1.5 mb-2 hover-text-dark"
+          className="text-slate-700 text-xs text-decoration-none d-inline-flex align-items-center gap-1.5 mb-2 hover-text-dark"
         >
           <ArrowLeft size={14} /> Back to My Support Tickets
         </Link>
@@ -157,7 +157,7 @@ export function CreateTicketPage() {
           </div>
           <div>
             <h2 className="fw-bold tracking-tight text-dark mb-0.5">Submit Support Ticket</h2>
-            <p className="text-muted small mb-0">
+            <p className="text-slate-600 small mb-0">
               Need assistance with a booking, payment, slot availability, or gate pass? We are here to help.
             </p>
           </div>
@@ -200,7 +200,7 @@ export function CreateTicketPage() {
                         <Icon size={18} className={isSelected ? 'text-primary' : 'text-slate-500'} />
                         <span className="fw-bold text-xs">{cat.label}</span>
                       </div>
-                      <p className="text-3xs text-muted mb-0">{cat.desc}</p>
+                      <p className="text-3xs text-slate-600 mb-0">{cat.desc}</p>
                     </div>
                   </div>
                 );
@@ -223,12 +223,12 @@ export function CreateTicketPage() {
                       className={`p-2.5 rounded-3 border text-center transition-all ${
                         isSelected
                           ? 'border-2 border-primary bg-white shadow-xs'
-                          : 'border-slate-200 bg-light text-muted'
+                          : 'border-slate-200 bg-light text-slate-700'
                       }`}
                       style={{ cursor: 'pointer' }}
                     >
                       <div className="fw-bold text-xs text-dark">{p.label} Priority</div>
-                      <div className="text-3xs text-muted mt-0.5">{p.desc}</div>
+                      <div className="text-3xs text-slate-600 mt-0.5">{p.desc}</div>
                     </div>
                   </div>
                 );
@@ -240,7 +240,7 @@ export function CreateTicketPage() {
           <div className="mb-4">
             <label className="form-label text-xs fw-bold text-slate-700 text-uppercase tracking-wider d-flex justify-content-between">
               <span>3. Related Reservation (Optional)</span>
-              <span className="text-muted fw-normal text-3xs">Only your own bookings can be linked</span>
+              <span className="text-slate-600 fw-normal text-3xs">Only your own bookings can be linked</span>
             </label>
             <select
               className="form-select text-xs rounded-3 border-slate-300 py-2.5"
@@ -263,7 +263,7 @@ export function CreateTicketPage() {
               <label htmlFor="ticketSubject" className="form-label text-xs fw-bold text-slate-700 text-uppercase tracking-wider mb-0">
                 4. Subject <span className="text-danger">*</span>
               </label>
-              <span className="text-3xs text-muted font-monospace">{subject.length}/160</span>
+              <span className="text-3xs text-slate-600 font-monospace">{subject.length}/160</span>
             </div>
             <input
               id="ticketSubject"
@@ -297,7 +297,7 @@ export function CreateTicketPage() {
           <div className="mb-4">
             <label className="form-label text-xs fw-bold text-slate-700 text-uppercase tracking-wider d-flex justify-content-between">
               <span>6. Screenshot / Proof of Payment (Optional)</span>
-              <span className="text-muted fw-normal text-3xs">JPG, PNG, WEBP, PDF up to 5MB</span>
+              <span className="text-slate-600 fw-normal text-3xs">JPG, PNG, WEBP, PDF up to 5MB</span>
             </label>
 
             {attachment ? (
@@ -306,7 +306,7 @@ export function CreateTicketPage() {
                   <FileText size={20} className="text-primary flex-shrink-0" />
                   <div className="overflow-hidden">
                     <div className="text-xs fw-semibold text-dark text-truncate">{attachment.name}</div>
-                    <div className="text-3xs text-muted">{(attachment.size / 1024).toFixed(1)} KB</div>
+                    <div className="text-3xs text-slate-600">{(attachment.size / 1024).toFixed(1)} KB</div>
                   </div>
                 </div>
                 <button
@@ -327,7 +327,7 @@ export function CreateTicketPage() {
                 >
                   <Upload size={24} className="text-slate-400 mb-2" />
                   <div className="text-xs fw-semibold text-dark">Click to upload image or PDF proof</div>
-                  <div className="text-3xs text-muted mt-0.5">Safe files only. Executables are rejected by server security.</div>
+                  <div className="text-3xs text-slate-600 mt-0.5">Safe files only. Executables are rejected by server security.</div>
                   <input
                     id="ticketAttachmentInput"
                     type="file"
