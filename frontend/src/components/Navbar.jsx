@@ -16,11 +16,11 @@ export function Navbar({ onToggleSidebar }) {
   };
 
   return (
-    <nav className="app-navbar navbar navbar-expand-lg navbar-dark bg-navy sticky-top shadow-sm py-2.5">
+    <nav className="app-navbar navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm py-2.5">
       <div className="container-fluid px-3 px-lg-4">
         {/* Mobile menu toggle button */}
         <button
-          className="btn btn-outline-light btn-sm d-lg-none me-2 p-1.5 rounded-3 border-0"
+          className="btn btn-outline-primary btn-sm d-lg-none me-2 p-1.5 rounded-3 border-0"
           type="button"
           onClick={onToggleSidebar}
           aria-label="Toggle navigation sidebar"
@@ -29,7 +29,7 @@ export function Navbar({ onToggleSidebar }) {
         </button>
 
         {/* Brand */}
-        <Link to="/" className="navbar-brand fw-bold d-flex align-items-center gap-2 m-0 text-white">
+        <Link to="/" className="navbar-brand fw-bold d-flex align-items-center gap-2 m-0 text-dark">
           <span className="p-1.5 bg-primary text-white rounded-3 shadow-xs fs-6">🅿️</span>
           <span className="tracking-tight">Smart Parking</span>
           <span className="badge bg-primary-subtle text-primary border border-primary-subtle d-none d-sm-inline-block text-2xs py-1 px-2 rounded-pill">
@@ -44,10 +44,10 @@ export function Navbar({ onToggleSidebar }) {
             <span
               className={`badge rounded-pill px-2.5 py-1 text-xs d-none d-sm-inline-flex align-items-center gap-1.5 ${
                 user?.role === 'admin'
-                  ? 'bg-danger bg-opacity-25 text-white border border-danger border-opacity-50'
+                  ? 'bg-danger-subtle text-danger border border-danger-subtle'
                   : user?.role === 'staff'
-                  ? 'bg-warning bg-opacity-25 text-white border border-warning border-opacity-50'
-                  : 'bg-primary bg-opacity-25 text-white border border-primary border-opacity-50'
+                  ? 'bg-warning-subtle text-warning-emphasis border border-warning-subtle'
+                  : 'bg-primary-subtle text-primary border border-primary-subtle'
               }`}
             >
               {user?.role === 'admin' && <Shield size={12} />}
@@ -138,7 +138,7 @@ export function Navbar({ onToggleSidebar }) {
             </div>
           ) : (
             <div className="d-flex align-items-center gap-2">
-              <Link to="/login" className="btn btn-outline-light btn-sm rounded-3 px-3 py-1.5 text-xs">
+              <Link to="/login" className="btn btn-outline-primary btn-sm rounded-3 px-3 py-1.5 text-xs">
                 Log In
               </Link>
               <Link to="/register" className="btn btn-primary btn-sm rounded-3 px-3 py-1.5 text-xs shadow-xs">

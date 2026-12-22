@@ -424,7 +424,7 @@ export default function AdminDisputesPage() {
                     return (
                       <div
                         key={m.id}
-                        className={`p-3 rounded-xl text-xs max-w-[85%] ${
+                        className={`p-3 rounded-xl text-xs max-w-85 ${
                           isStaff
                             ? 'bg-blue-600 text-white ms-auto rounded-tr-none'
                             : 'bg-slate-100 text-slate-800 me-auto rounded-tl-none border border-slate-200'

@@ -28,10 +28,10 @@ export function LandingPage() {
   return (
     <div className="landing-page">
       {/* Hero Section */}
-      <section className="hero-section rounded-4 p-4 p-md-5 mb-5 text-white position-relative overflow-hidden shadow-lg bg-navy-hero">
+      <section className="hero-section rounded-4 p-4 p-md-5 mb-5 position-relative overflow-hidden shadow-lg">
         <div className="row align-items-center position-relative z-1">
           <div className="col-lg-7">
-            <div className="d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-pill bg-white bg-opacity-10 text-white text-xs mb-3 border border-white border-opacity-15">
+            <div className="d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-pill bg-white text-primary text-xs mb-3 border border-info-subtle">
               <Zap size={14} className="text-warning" />
               <span>Next-Gen Smart Parking System</span>
             </div>
@@ -39,7 +39,7 @@ export function LandingPage() {
               Find, Reserve & Park <br />
               <span className="text-accent-cyan">Without The Hassle.</span>
             </h1>
-            <p className="lead text-slate-300 mb-4 max-w-xl">
+            <p className="lead text-slate-700 mb-4 max-w-xl">
               100% Software-powered parking intelligence. Reserve your guaranteed slot in seconds with automated payment holds, zero hardware sensors required.
             </p>
 
@@ -47,7 +47,7 @@ export function LandingPage() {
               <Link to="/lots" className="btn btn-primary btn-lg rounded-3 px-4 py-2.5 fs-6 shadow-sm d-inline-flex align-items-center gap-2">
                 Find Parking Now <ArrowRight size={18} />
               </Link>
-              <Link to="/customer" className="btn btn-outline-light btn-lg rounded-3 px-4 py-2.5 fs-6">
+              <Link to="/customer" className="btn btn-outline-primary btn-lg rounded-3 px-4 py-2.5 fs-6">
                 Customer Portal
               </Link>
             </div>
@@ -55,39 +55,39 @@ export function LandingPage() {
 
           <div className="col-lg-5 mt-4 mt-lg-0 text-center">
             {/* Quick Metrics Card */}
-            <div className="card border-0 bg-white bg-opacity-10 backdrop-blur rounded-4 p-4 text-start shadow-sm border border-white border-opacity-20 text-white">
-              <div className="d-flex align-items-center justify-content-between mb-3 pb-3 border-bottom border-white border-opacity-10">
+            <div className="card rounded-4 p-4 text-start text-dark">
+              <div className="d-flex align-items-center justify-content-between mb-3 pb-3 border-bottom border-slate-200">
                 <div>
-                  <span className="text-2xs text-uppercase text-slate-300">Live Network</span>
+                  <span className="text-2xs text-uppercase text-slate-600">Live Network</span>
                   <h4 className="fw-bold mb-0">City Parking Hub</h4>
                 </div>
-                <span className="badge bg-success bg-opacity-25 text-emerald border border-success border-opacity-25 px-2.5 py-1">
+                <span className="badge bg-success-subtle text-success border border-success-subtle px-2.5 py-1">
                   ● Real-time Sync
                 </span>
               </div>
 
               <div className="row g-3 text-center">
                 <div className="col-4">
-                  <div className="p-2 rounded-3 bg-white bg-opacity-10">
+                  <div className="p-2 rounded-3 bg-slate-50 border border-slate-200">
                     <h3 className="fw-bold mb-0 text-emerald">68%</h3>
-                    <span className="text-3xs text-slate-300 text-uppercase">Available</span>
+                    <span className="text-3xs text-slate-600 text-uppercase">Available</span>
                   </div>
                 </div>
                 <div className="col-4">
-                  <div className="p-2 rounded-3 bg-white bg-opacity-10">
+                  <div className="p-2 rounded-3 bg-slate-50 border border-slate-200">
                     <h3 className="fw-bold mb-0 text-amber">10m</h3>
-                    <span className="text-3xs text-slate-300 text-uppercase">Hold Window</span>
+                    <span className="text-3xs text-slate-600 text-uppercase">Hold Window</span>
                   </div>
                 </div>
                 <div className="col-4">
-                  <div className="p-2 rounded-3 bg-white bg-opacity-10">
+                  <div className="p-2 rounded-3 bg-slate-50 border border-slate-200">
                     <h3 className="fw-bold mb-0 text-accent-cyan">₹15</h3>
-                    <span className="text-3xs text-slate-300 text-uppercase">Starting/hr</span>
+                    <span className="text-3xs text-slate-600 text-uppercase">Starting/hr</span>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-3 pt-3 border-top border-white border-opacity-10 d-flex align-items-center gap-2 text-xs text-slate-300">
+              <div className="mt-3 pt-3 border-top border-slate-200 d-flex align-items-center gap-2 text-xs text-slate-600">
                 <CheckCircle2 size={16} className="text-emerald flex-shrink-0" />
                 <span>Zero hardware overhead — mathematical booking interval engine</span>
               </div>

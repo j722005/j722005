@@ -140,7 +140,7 @@ export function NotificationCenter() {
       {/* Bell Trigger Button */}
       <button
         type="button"
-        className="btn btn-sm btn-outline-light rounded-circle p-2 position-relative border-0 bg-navy-light text-slate-200 hover-text-white"
+        className="btn btn-sm btn-light rounded-circle p-2 position-relative border border-info-subtle bg-white text-primary"
         onClick={() => setIsOpen(!isOpen)}
         aria-label="View notifications and reminders"
         title="Notifications & Alerts Center"

@@ -4,15 +4,15 @@ import { ShieldCheck, Zap, Clock } from 'lucide-react';
 
 export function AuthLayout() {
   return (
-    <div className="auth-shell min-vh-100 d-flex flex-column justify-content-center py-5 bg-gradient-navy position-relative">
+    <div className="auth-shell min-vh-100 d-flex flex-column justify-content-center py-5 position-relative">
       <div className="auth-panel container" style={{ maxWidth: '480px' }}>
         {/* Brand header */}
         <div className="auth-brand text-center mb-4">
           <Link to="/" className="text-decoration-none d-inline-flex align-items-center gap-2 mb-2">
             <span className="p-2 bg-primary text-white rounded-4 shadow-sm fs-4">🅿️</span>
-            <span className="fs-3 fw-bold text-white tracking-tight">Smart Parking</span>
+            <span className="fs-3 fw-bold text-dark tracking-tight">Smart Parking</span>
           </Link>
-          <p className="text-slate-300 small mb-0">
+          <p className="text-slate-600 small mb-0">
             Intelligent, sensor-free parking reservation and management platform
           </p>
         </div>
@@ -23,15 +23,15 @@ export function AuthLayout() {
         </div>
 
         {/* Trust Badges */}
-        <div className="auth-trust d-flex justify-content-center align-items-center gap-4 mt-4 text-slate-400 text-xs text-center">
+        <div className="auth-trust d-flex justify-content-center align-items-center gap-4 mt-4 text-slate-600 text-xs text-center">
           <span className="d-flex align-items-center gap-1">
-            <ShieldCheck size={14} className="text-accent-blue" /> Instant Confirmation
+            <ShieldCheck size={14} className="text-primary" /> Instant Confirmation
           </span>
           <span className="d-flex align-items-center gap-1">
-            <Clock size={14} className="text-accent-blue" /> 10-Min Payment Hold
+            <Clock size={14} className="text-primary" /> 10-Min Payment Hold
           </span>
           <span className="d-flex align-items-center gap-1">
-            <Zap size={14} className="text-accent-blue" /> Real-time Sync
+            <Zap size={14} className="text-primary" /> Real-time Sync
           </span>
         </div>
       </div>

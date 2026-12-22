@@ -557,7 +557,7 @@ export default function MyRefundsPage() {
       {/* ========================================================================= */}
       {showRequestModal && (
         <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 max-h-90vh overflow-y-auto">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-4">
               <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
                 <RotateCcw size={20} className="text-primary" /> Request Refund
@@ -892,7 +892,7 @@ export default function MyRefundsPage() {
                     return (
                       <div
                         key={m.id}
-                        className={`p-3 rounded-xl text-xs max-w-[85%] ${
+                        className={`p-3 rounded-xl text-xs max-w-85 ${
                           isMe
                             ? 'bg-blue-600 text-white ms-auto rounded-tr-none'
                             : 'bg-slate-100 text-slate-800 me-auto rounded-tl-none border border-slate-200'
@@ -967,7 +967,7 @@ export default function MyRefundsPage() {
       {/* ========================================================================= */}
       {showDisputeModal && (
         <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 max-h-90vh overflow-y-auto">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-4">
               <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
                 <AlertTriangle size={20} className="text-amber-500" /> Raise Payment Dispute
