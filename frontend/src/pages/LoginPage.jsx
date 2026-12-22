@@ -59,7 +59,12 @@ export function LoginPage() {
         navigate('/customer');
       }
     } catch (err) {
-      setError(err?.response?.data?.message || 'Login failed. Please verify credentials.');
+      setError(
+        err?.response?.data?.message
+          || (err?.response
+            ? 'Login failed. Please verify credentials.'
+            : 'Unable to connect to the server. Please try again later.')
+      );
     } finally {
       setLoading(false);
     }
