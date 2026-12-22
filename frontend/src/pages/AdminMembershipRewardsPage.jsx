@@ -647,6 +647,7 @@ export function AdminMembershipRewardsPage() {
       {/* Create / Edit Plan Modal */}
       {isPlanModalOpen && (
         <Modal
+          isOpen={isPlanModalOpen}
           title={editingPlan ? `Edit Membership Plan: ${editingPlan.name}` : 'Create New Membership Plan'}
           onClose={() => setIsPlanModalOpen(false)}
         >
@@ -839,6 +840,7 @@ export function AdminMembershipRewardsPage() {
       {/* Adjust Points Modal */}
       {isAdjustModalOpen && selectedAccount && (
         <Modal
+          isOpen={isAdjustModalOpen}
           title={`Adjust Points: ${selectedAccount.user_username}`}
           onClose={() => setIsAdjustModalOpen(false)}
         >

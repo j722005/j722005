@@ -12,7 +12,7 @@ from rest_framework.test import APITestCase
 
 from .models import (
     ParkingLot, ParkingSlot, Booking, Payment, Vehicle, Notification,
-    MembershipPlan, CustomerMembership, MonthlyPass,
+    MembershipPlan, CustomerMembership, MonthlyPass, MonthlyPassPlan,
     LoyaltyProgramConfig, LoyaltyAccount, LoyaltyTransaction
 )
 from .loyalty_membership_service import (
@@ -147,6 +147,48 @@ class Feature4MembershipLoyaltyPassTests(APITestCase):
     # --------------------------------------------------------------------------
     # 3. MONTHLY PASS PURCHASE & ELIGIBILITY
     # --------------------------------------------------------------------------
+    def test_admin_configures_monthly_pass_plan_and_customer_purchases_it(self):
+        self.client.force_authenticate(user=self.admin)
+        plans_url = reverse('api_pass_plans')
+        response = self.client.post(plans_url, {
+            'name': 'Commuter 45-Day',
+            'description': 'Discounted parking for regular commuters.',
+            'pass_type': 'discounted',
+            'discount_percent': '35.00',
+            'price': '599.00',
+            'duration_days': 45,
+            'max_bookings': 12,
+            'is_active': True,
+        })
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        plan_id = response.data['id']
+
+        self.client.force_authenticate(user=self.customer)
+        purchase_response = self.client.post(reverse('api_pass_purchase'), {
+            'vehicle_id': self.vehicle.id,
+            'plan_id': plan_id,
+            'payment_method': 'upi',
+        })
+        self.assertEqual(purchase_response.status_code, status.HTTP_201_CREATED)
+
+        issued_pass = MonthlyPass.objects.get(id=purchase_response.data['pass']['id'])
+        self.assertEqual(issued_pass.plan_id, plan_id)
+        self.assertEqual(issued_pass.price, Decimal('599.00'))
+        self.assertEqual(issued_pass.discount_percent, Decimal('35.00'))
+        self.assertEqual(issued_pass.max_bookings, 12)
+        self.assertEqual(issued_pass.end_date - issued_pass.start_date, timedelta(days=45))
+
+    def test_customer_cannot_create_monthly_pass_plan(self):
+        self.client.force_authenticate(user=self.customer)
+        response = self.client.post(reverse('api_pass_plans'), {
+            'name': 'Unauthorized Plan',
+            'pass_type': 'discounted',
+            'discount_percent': 20,
+            'price': 100,
+            'duration_days': 30,
+        })
+        self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+
     def test_monthly_pass_purchase_and_eligibility(self):
         self.client.force_authenticate(user=self.customer)
         url = reverse('api_pass_purchase')

@@ -3,7 +3,7 @@ from django.contrib import admin
 from .models import (
     ParkingLot, ParkingSlot, Booking, Payment, Vehicle, Notification, AdminAnnouncement,
     PricingRule, PricingRuleAuditLog, SupportTicket, TicketMessage, TicketAuditLog,
-    MembershipPlan, CustomerMembership, MonthlyPass, LoyaltyProgramConfig,
+    MembershipPlan, CustomerMembership, MonthlyPass, MonthlyPassPlan, LoyaltyProgramConfig,
     LoyaltyAccount, LoyaltyTransaction,
     RefundRequest, RefundTransaction, RefundAuditLog,
     PaymentDispute, DisputeMessage, DisputeAuditLog
@@ -121,6 +121,13 @@ class MonthlyPassAdmin(admin.ModelAdmin):
     list_display = ('pass_code', 'user', 'vehicle_license_plate', 'lot', 'pass_type', 'status', 'start_date', 'end_date', 'usage_count')
     list_filter = ('status', 'pass_type', 'lot')
     search_fields = ('pass_code', 'user__username', 'vehicle_license_plate')
+
+
+@admin.register(MonthlyPassPlan)
+class MonthlyPassPlanAdmin(admin.ModelAdmin):
+    list_display = ('name', 'pass_type', 'price', 'discount_percent', 'duration_days', 'max_bookings', 'is_active')
+    list_filter = ('pass_type', 'is_active')
+    search_fields = ('name', 'description')
 
 
 @admin.register(LoyaltyProgramConfig)

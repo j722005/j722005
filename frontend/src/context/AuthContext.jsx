@@ -1,6 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import authService from '../services/authService';
-import { MOCK_USER, MOCK_STAFF_USER, MOCK_ADMIN_USER } from '../services/mockData';
 
 const AuthContext = createContext(null);
 
@@ -13,7 +12,7 @@ export function AuthProvider({ children }) {
       try {
         const savedUser = localStorage.getItem('smart_parking_user');
         const token = localStorage.getItem('smart_parking_token');
-        if (savedUser) {
+        if (token && !token.startsWith('mock_token_') && savedUser) {
           try {
             setUser(JSON.parse(savedUser));
           } catch {
@@ -21,6 +20,8 @@ export function AuthProvider({ children }) {
           }
         } else {
           setUser(null);
+          localStorage.removeItem('smart_parking_token');
+          localStorage.removeItem('smart_parking_user');
         }
 
         // Fetch latest user profile from backend to sync role changes in real time

@@ -7,8 +7,8 @@ import { useNotification } from '../context/NotificationContext';
 export function LoginPage() {
   // Portal types: 'customer' | 'staff' | 'admin'
   const [activePortal, setActivePortal] = useState('customer');
-  const [username, setUsername] = useState('rahul_driver');
-  const [password, setPassword] = useState('password123');
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -19,16 +19,8 @@ export function LoginPage() {
   const handlePortalSwitch = (portal) => {
     setActivePortal(portal);
     setError('');
-    if (portal === 'customer') {
-      setUsername('rahul_driver');
-      setPassword('password123');
-    } else if (portal === 'staff') {
-      setUsername('staff_karthik');
-      setPassword('password123');
-    } else if (portal === 'admin') {
-      setUsername('admin_priya');
-      setPassword('password123');
-    }
+    setUsername('');
+    setPassword('');
   };
 
   const handleSubmit = async (e) => {
@@ -81,7 +73,6 @@ export function LoginPage() {
       desc: 'Book parking slots, pay online & manage digital QR passes.',
       icon: User,
       colorClass: 'text-primary',
-      demoUser: 'rahul_driver',
     },
     staff: {
       title: 'Staff Gate Login',
@@ -90,7 +81,6 @@ export function LoginPage() {
       desc: 'Gate verification, ticket scanner & vehicle check-in/out.',
       icon: Briefcase,
       colorClass: 'text-warning-emphasis',
-      demoUser: 'staff_karthik',
     },
     admin: {
       title: 'Administrator Login',
@@ -99,7 +89,6 @@ export function LoginPage() {
       desc: 'Revenue insights, slot configurations & AI demand forecasts.',
       icon: Shield,
       colorClass: 'text-danger',
-      demoUser: 'admin_priya',
     },
   };
 
@@ -172,21 +161,9 @@ export function LoginPage() {
       {/* Form */}
       <form onSubmit={handleSubmit} noValidate>
         <div className="mb-3">
-          <div className="d-flex justify-content-between align-items-center mb-1">
-            <label className="form-label small fw-medium text-dark mb-0" htmlFor="username">
-              Username or Email
-            </label>
-            <button
-              type="button"
-              onClick={() => {
-                setUsername(currentConfig.demoUser);
-                setPassword('password123');
-              }}
-              className="btn btn-link p-0 text-2xs text-muted text-decoration-none"
-            >
-              Fill Demo: <strong className="text-dark">{currentConfig.demoUser}</strong>
-            </button>
-          </div>
+          <label className="form-label small fw-medium text-dark mb-1" htmlFor="username">
+            Username or Email
+          </label>
           <div className="input-group">
             <span className="input-group-text bg-light border-slate-300 text-muted">
               <IconComponent size={16} />

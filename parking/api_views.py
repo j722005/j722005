@@ -65,6 +65,8 @@ from .membership_loyalty_views import (
     MembershipCancelRenewalAPIView,
     MembershipRenewAPIView,
     MyMonthlyPassesAPIView,
+    MonthlyPassPlanListCreateAPIView,
+    MonthlyPassPlanDetailAPIView,
     MonthlyPassPurchaseAPIView,
     MonthlyPassDetailAPIView,
     MonthlyPassCancelAPIView,

@@ -883,6 +883,13 @@ class MonthlyPass(models.Model):
     pass_code = models.CharField(max_length=30, unique=True, editable=False)
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='monthly_passes')
     vehicle = models.ForeignKey(Vehicle, on_delete=models.CASCADE, related_name='monthly_passes')
+    plan = models.ForeignKey(
+        'MonthlyPassPlan',
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name='issued_passes',
+    )
     vehicle_license_plate = models.CharField(max_length=20)
     lot = models.ForeignKey(ParkingLot, on_delete=models.CASCADE, null=True, blank=True, related_name='monthly_passes', help_text='Leave empty to cover all parking locations')
     pass_name = models.CharField(max_length=120, default='Monthly Parking Pass')
@@ -939,6 +946,27 @@ class MonthlyPass(models.Model):
         if self.max_bookings > 0 and self.usage_count >= self.max_bookings:
             return False, 'Pass maximum booking usage limit has been reached.'
         return True, 'Pass is valid.'
+
+
+class MonthlyPassPlan(models.Model):
+    """Admin-configurable offer used when issuing a monthly parking pass."""
+
+    name = models.CharField(max_length=120)
+    description = models.TextField(blank=True)
+    pass_type = models.CharField(max_length=20, choices=MonthlyPass.PASS_TYPE_CHOICES)
+    discount_percent = models.DecimalField(max_digits=5, decimal_places=2, default=Decimal('100.00'))
+    price = models.DecimalField(max_digits=8, decimal_places=2)
+    duration_days = models.PositiveIntegerField(default=30)
+    max_bookings = models.PositiveIntegerField(default=0, help_text='0 means unlimited')
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['price', 'name']
+
+    def __str__(self):
+        return f"{self.name} (₹{self.price} / {self.duration_days} days)"
 
 
 class LoyaltyProgramConfig(models.Model):

@@ -29,6 +29,7 @@ export function MonthlyPassesPage() {
   const { showSuccess, showError } = useNotification();
 
   const [passes, setPasses] = useState([]);
+  const [passPlans, setPassPlans] = useState([]);
   const [vehicles, setVehicles] = useState([]);
   const [lots, setLots] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -38,7 +39,7 @@ export function MonthlyPassesPage() {
   const [purchaseForm, setPurchaseForm] = useState({
     vehicle_id: '',
     lot_id: '',
-    pass_type: 'full_coverage',
+    plan_id: '',
     payment_method: 'upi',
   });
   const [submitting, setSubmitting] = useState(false);
@@ -46,18 +47,26 @@ export function MonthlyPassesPage() {
   const fetchPasses = async () => {
     setLoading(true);
     try {
-      const [passesData, userVehicles, lotsData] = await Promise.all([
+      const [passesData, passPlansData, userVehicles, lotsData] = await Promise.all([
         membershipLoyaltyService.getMyPasses(),
+        membershipLoyaltyService.getPassPlans(),
         vehicleService.getVehicles().catch(() => []),
         parkingService.getLots().catch(() => []),
       ]);
+      const availablePlans = Array.isArray(passPlansData)
+        ? passPlansData
+        : (passPlansData.results || []);
       setPasses(Array.isArray(passesData) ? passesData : (passesData.results || []));
+      setPassPlans(availablePlans);
       setVehicles(userVehicles);
       setLots(Array.isArray(lotsData) ? lotsData : (lotsData.results || []));
 
       // Auto-select first vehicle
       if (userVehicles.length > 0 && !purchaseForm.vehicle_id) {
         setPurchaseForm((prev) => ({ ...prev, vehicle_id: userVehicles[0].id }));
+      }
+      if (availablePlans.length > 0 && !purchaseForm.plan_id) {
+        setPurchaseForm((prev) => ({ ...prev, plan_id: String(availablePlans[0].id) }));
       }
     } catch (err) {
       console.error('Error fetching passes:', err);
@@ -73,8 +82,8 @@ export function MonthlyPassesPage() {
 
   const handlePurchaseSubmit = async (e) => {
     e.preventDefault();
-    if (!purchaseForm.vehicle_id) {
-      showError('Please register and select a vehicle for this pass.');
+    if (!purchaseForm.vehicle_id || !purchaseForm.plan_id) {
+      showError('Select a registered vehicle and an available pass plan.');
       return;
     }
 
@@ -82,8 +91,8 @@ export function MonthlyPassesPage() {
     try {
       const payload = {
         vehicle_id: parseInt(purchaseForm.vehicle_id, 10),
+        plan_id: parseInt(purchaseForm.plan_id, 10),
         lot_id: purchaseForm.lot_id ? parseInt(purchaseForm.lot_id, 10) : null,
-        pass_type: purchaseForm.pass_type,
         payment_method: purchaseForm.payment_method,
       };
       const res = await membershipLoyaltyService.purchasePass(payload);
@@ -120,7 +129,7 @@ export function MonthlyPassesPage() {
             <Ticket size={28} className="text-primary" /> Monthly Parking Passes
           </h1>
           <p className="text-slate-500 text-sm mb-0">
-            Enjoy 30 days of hassle-free parking coverage for your vehicle across designated lots.
+            Choose an active pass package configured by the parking administrator.
           </p>
         </div>
         <div>
@@ -156,7 +165,7 @@ export function MonthlyPassesPage() {
           </div>
           <h2 className="fs-5 fw-bold text-slate-800 mb-1">No monthly parking passes found</h2>
           <p className="text-slate-500 text-sm max-w-md mx-auto mb-4">
-            Link a pass to your vehicle to enjoy 100% free parking bookings for a full month.
+            Choose an available pass package and link it to your registered vehicle.
           </p>
           <div>
             <button
@@ -264,6 +273,7 @@ export function MonthlyPassesPage() {
       {/* Purchase Modal */}
       {isPurchaseModalOpen && (
         <Modal
+          isOpen={isPurchaseModalOpen}
           title="Buy a Monthly Parking Pass"
           onClose={() => setIsPurchaseModalOpen(false)}
         >
@@ -317,53 +327,48 @@ export function MonthlyPassesPage() {
               </span>
             </div>
 
-            {/* Pass Type */}
+            {/* Pass Plan */}
             <div className="mb-3">
-              <label className="form-label text-xs fw-bold text-slate-700">Select Pass Coverage Tier</label>
-              <div className="row g-2">
-                <div className="col-6">
-                  <label
-                    className={`p-3 rounded-3 border w-100 cursor-pointer d-block transition-all ${
-                      purchaseForm.pass_type === 'full_coverage'
-                        ? 'border-primary bg-primary bg-opacity-5'
-                        : 'border-slate-200'
-                    }`}
-                  >
-                    <input
-                      type="radio"
-                      name="pass_type"
-                      value="full_coverage"
-                      checked={purchaseForm.pass_type === 'full_coverage'}
-                      onChange={() => setPurchaseForm({ ...purchaseForm, pass_type: 'full_coverage' })}
-                      className="form-check-input mb-1"
-                    />
-                    <div className="fw-bold text-xs text-slate-900">All-Access Pass</div>
-                    <div className="text-2xs text-success fw-bold">100% Free Bookings</div>
-                    <div className="text-sm fw-black text-slate-900 mt-1">₹1,499 / mo</div>
-                  </label>
+              <label className="form-label text-xs fw-bold text-slate-700">Select Pass Plan</label>
+              {passPlans.length === 0 ? (
+                <div className="alert alert-warning p-2.5 text-xs mb-0">
+                  No active monthly pass plans are available. Please contact the administrator.
                 </div>
-                <div className="col-6">
-                  <label
-                    className={`p-3 rounded-3 border w-100 cursor-pointer d-block transition-all ${
-                      purchaseForm.pass_type === 'discounted'
-                        ? 'border-primary bg-primary bg-opacity-5'
-                        : 'border-slate-200'
-                    }`}
-                  >
-                    <input
-                      type="radio"
-                      name="pass_type"
-                      value="discounted"
-                      checked={purchaseForm.pass_type === 'discounted'}
-                      onChange={() => setPurchaseForm({ ...purchaseForm, pass_type: 'discounted' })}
-                      className="form-check-input mb-1"
-                    />
-                    <div className="fw-bold text-xs text-slate-900">50% Saver Pass</div>
-                    <div className="text-2xs text-primary fw-bold">50% Off Every Booking</div>
-                    <div className="text-sm fw-black text-slate-900 mt-1">₹799 / mo</div>
-                  </label>
+              ) : (
+                <div className="row g-2">
+                  {passPlans.map((plan) => (
+                    <div className="col-12 col-sm-6" key={plan.id}>
+                      <label
+                        className={`p-3 rounded-3 border w-100 cursor-pointer d-block transition-all ${
+                          String(purchaseForm.plan_id) === String(plan.id)
+                            ? 'border-primary bg-primary bg-opacity-5'
+                            : 'border-slate-200'
+                        }`}
+                      >
+                        <input
+                          type="radio"
+                          name="pass_plan"
+                          value={plan.id}
+                          checked={String(purchaseForm.plan_id) === String(plan.id)}
+                          onChange={() => setPurchaseForm({ ...purchaseForm, plan_id: String(plan.id) })}
+                          className="form-check-input mb-1"
+                        />
+                        <div className="fw-bold text-xs text-slate-900">{plan.name}</div>
+                        <div className="text-2xs text-primary fw-bold">
+                          {plan.pass_type === 'full_coverage' ? 'Full coverage' : `${plan.discount_percent}% off bookings`}
+                        </div>
+                        {plan.description && <div className="text-2xs text-slate-600 mt-1">{plan.description}</div>}
+                        <div className="text-sm fw-black text-slate-900 mt-1">
+                          {formatCurrency(plan.price)} / {plan.duration_days} days
+                        </div>
+                        {plan.max_bookings > 0 && (
+                          <div className="text-2xs text-slate-500">{plan.max_bookings} bookings included</div>
+                        )}
+                      </label>
+                    </div>
+                  ))}
                 </div>
-              </div>
+              )}
             </div>
 
             {/* Payment Method */}
@@ -395,7 +400,7 @@ export function MonthlyPassesPage() {
               </button>
               <button
                 type="submit"
-                disabled={submitting || vehicles.length === 0}
+                disabled={submitting || vehicles.length === 0 || passPlans.length === 0}
                 className="btn btn-sm btn-primary px-4 fw-bold"
               >
                 {submitting ? 'Confirming...' : 'Confirm & Issue Pass'}

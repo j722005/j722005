@@ -9,7 +9,7 @@ from rest_framework import serializers
 from .models import (
     ParkingLot, ParkingSlot, Booking, Payment, Vehicle, Notification, AdminAnnouncement,
     PricingRule, PricingRuleAuditLog, SupportTicket, TicketMessage, TicketAuditLog,
-    MembershipPlan, CustomerMembership, MonthlyPass, LoyaltyProgramConfig,
+    MembershipPlan, CustomerMembership, MonthlyPass, MonthlyPassPlan, LoyaltyProgramConfig,
     LoyaltyAccount, LoyaltyTransaction,
     RefundRequest, RefundTransaction, RefundAuditLog,
     PaymentDispute, DisputeMessage, DisputeAuditLog
@@ -650,7 +650,7 @@ class MonthlyPassSerializer(serializers.ModelSerializer):
     class Meta:
         model = MonthlyPass
         fields = (
-            'id', 'pass_code', 'user', 'user_username', 'vehicle',
+            'id', 'pass_code', 'user', 'user_username', 'vehicle', 'plan',
             'vehicle_details', 'vehicle_license_plate', 'lot', 'lot_name',
             'pass_name', 'pass_type', 'discount_percent', 'price',
             'status', 'start_date', 'end_date', 'max_bookings',
@@ -659,7 +659,7 @@ class MonthlyPassSerializer(serializers.ModelSerializer):
             'is_simulated_payment', 'created_at', 'updated_at'
         )
         read_only_fields = (
-            'id', 'pass_code', 'user', 'vehicle_license_plate',
+            'id', 'pass_code', 'user', 'vehicle', 'plan', 'vehicle_license_plate',
             'status', 'start_date', 'end_date', 'usage_count',
             'amount_paid', 'transaction_id', 'is_simulated_payment',
             'created_at', 'updated_at'
@@ -679,9 +679,45 @@ class MonthlyPassSerializer(serializers.ModelSerializer):
 
 class MonthlyPassPurchaseSerializer(serializers.Serializer):
     vehicle_id = serializers.IntegerField(required=True)
+    plan_id = serializers.IntegerField(required=False)
     lot_id = serializers.IntegerField(required=False, allow_null=True)
-    pass_type = serializers.ChoiceField(choices=MonthlyPass.PASS_TYPE_CHOICES, default=MonthlyPass.PASS_TYPE_FULL)
+    pass_type = serializers.ChoiceField(choices=MonthlyPass.PASS_TYPE_CHOICES, required=False)
     payment_method = serializers.ChoiceField(choices=['upi', 'card', 'netbanking', 'wallet'], default='upi')
+
+    def validate(self, attrs):
+        if not attrs.get('plan_id') and not attrs.get('pass_type'):
+            raise serializers.ValidationError({'plan_id': 'Select an active monthly pass plan.'})
+        return attrs
+
+
+class MonthlyPassPlanSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = MonthlyPassPlan
+        fields = (
+            'id', 'name', 'description', 'pass_type', 'discount_percent',
+            'price', 'duration_days', 'max_bookings', 'is_active',
+            'created_at', 'updated_at',
+        )
+        read_only_fields = ('id', 'created_at', 'updated_at')
+
+    def validate(self, attrs):
+        price = attrs.get('price', getattr(self.instance, 'price', None))
+        if price is not None and price < 0:
+            raise serializers.ValidationError({'price': 'Price cannot be negative.'})
+
+        discount = attrs.get('discount_percent', getattr(self.instance, 'discount_percent', None))
+        if discount is not None and not 0 <= discount <= 100:
+            raise serializers.ValidationError({'discount_percent': 'Discount must be between 0 and 100.'})
+
+        duration = attrs.get('duration_days', getattr(self.instance, 'duration_days', None))
+        if duration is not None and duration <= 0:
+            raise serializers.ValidationError({'duration_days': 'Validity must be at least one day.'})
+
+        pass_type = attrs.get('pass_type', getattr(self.instance, 'pass_type', None))
+        if pass_type == MonthlyPass.PASS_TYPE_FULL and discount != 100:
+            raise serializers.ValidationError({'discount_percent': 'Full coverage plans must have a 100% discount.'})
+
+        return attrs
 
 
 class LoyaltyProgramConfigSerializer(serializers.ModelSerializer):

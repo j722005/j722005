@@ -137,6 +137,9 @@ export function Sidebar({ isOpen, onClose }) {
             <NavLink to="/admin/memberships" className={navItemClass} onClick={onClose}>
               <Crown size={18} className="text-warning" /> Plans &amp; Rewards Admin
             </NavLink>
+            <NavLink to="/admin/passes" className={navItemClass} onClick={onClose}>
+              <Ticket size={18} className="text-primary" /> Monthly Pass Plans
+            </NavLink>
             <NavLink to="/admin/refunds" className={navItemClass} onClick={onClose}>
               <RotateCcw size={18} className="text-indigo-500" /> Refund Management
             </NavLink>

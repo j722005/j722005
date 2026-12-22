@@ -33,6 +33,7 @@ import MonthlyPassesPage from './pages/MonthlyPassesPage';
 import LoyaltyRewardsPage from './pages/LoyaltyRewardsPage';
 import LoyaltyHistoryPage from './pages/LoyaltyHistoryPage';
 import AdminMembershipRewardsPage from './pages/AdminMembershipRewardsPage';
+import AdminMonthlyPassPlansPage from './pages/AdminMonthlyPassPlansPage';
 
 // Feature 6: Centralized Notification & Alert Center Page
 import NotificationHistoryPage from './pages/NotificationHistoryPage';
@@ -74,6 +75,7 @@ export function App() {
         <Route path="/rewards" element={<LoyaltyRewardsPage />} />
         <Route path="/rewards/history" element={<LoyaltyHistoryPage />} />
         <Route path="/admin/memberships" element={<AdminMembershipRewardsPage />} />
+        <Route path="/admin/passes" element={<AdminMonthlyPassPlansPage />} />
 
         {/* Feature 6: Centralized Notification & Alert Center */}
         <Route path="/notifications" element={<NotificationHistoryPage />} />

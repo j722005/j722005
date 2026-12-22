@@ -70,6 +70,26 @@ export const membershipLoyaltyService = {
     return res.data;
   },
 
+  async getPassPlans() {
+    const res = await api.get('/passes/plans/');
+    return res.data;
+  },
+
+  async createPassPlan(data) {
+    const res = await api.post('/passes/plans/', data);
+    return res.data;
+  },
+
+  async updatePassPlan(id, data) {
+    const res = await api.patch(`/passes/plans/${id}/`, data);
+    return res.data;
+  },
+
+  async deletePassPlan(id) {
+    const res = await api.delete(`/passes/plans/${id}/`);
+    return res.data;
+  },
+
   // ---------------------------------------------------------------------------
   // LOYALTY POINTS & REWARDS
   // ---------------------------------------------------------------------------

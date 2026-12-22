@@ -80,6 +80,8 @@ urlpatterns = [
     path('memberships/<int:pk>/renew/', api_views.MembershipRenewAPIView.as_view(), name='api_membership_renew'),
 
     # Feature 4: Monthly Parking Passes
+    path('passes/plans/', api_views.MonthlyPassPlanListCreateAPIView.as_view(), name='api_pass_plans'),
+    path('passes/plans/<int:pk>/', api_views.MonthlyPassPlanDetailAPIView.as_view(), name='api_pass_plan_detail'),
     path('passes/my/', api_views.MyMonthlyPassesAPIView.as_view(), name='api_my_passes'),
     path('passes/purchase/', api_views.MonthlyPassPurchaseAPIView.as_view(), name='api_pass_purchase'),
     path('passes/<int:pk>/', api_views.MonthlyPassDetailAPIView.as_view(), name='api_pass_detail'),

@@ -12,7 +12,7 @@ from rest_framework.views import APIView
 
 from .models import (
     ParkingLot, Vehicle, Notification,
-    MembershipPlan, CustomerMembership, MonthlyPass,
+    MembershipPlan, CustomerMembership, MonthlyPass, MonthlyPassPlan,
     LoyaltyProgramConfig, LoyaltyAccount, LoyaltyTransaction
 )
 from .notification_service import (
@@ -26,6 +26,7 @@ from .serializers import (
     CustomerMembershipPurchaseSerializer,
     MonthlyPassSerializer,
     MonthlyPassPurchaseSerializer,
+    MonthlyPassPlanSerializer,
     LoyaltyProgramConfigSerializer,
     LoyaltyAccountSerializer,
     LoyaltyTransactionSerializer,
@@ -219,6 +220,39 @@ class MembershipRenewAPIView(APIView):
 # 3. MONTHLY PARKING PASSES APIS
 # ==============================================================================
 
+class MonthlyPassPlanListCreateAPIView(generics.ListCreateAPIView):
+    serializer_class = MonthlyPassPlanSerializer
+
+    def get_permissions(self):
+        if self.request.method == 'POST':
+            return [permissions.IsAuthenticated(), IsStaffOrAdmin()]
+        return [permissions.AllowAny()]
+
+    def get_queryset(self):
+        queryset = MonthlyPassPlan.objects.all()
+        user = self.request.user
+        if not (user and user.is_authenticated and (user.is_staff or user.is_superuser)):
+            queryset = queryset.filter(is_active=True)
+        return queryset
+
+
+class MonthlyPassPlanDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = MonthlyPassPlan.objects.all()
+    serializer_class = MonthlyPassPlanSerializer
+
+    def get_permissions(self):
+        if self.request.method in ('PUT', 'PATCH', 'DELETE'):
+            return [permissions.IsAuthenticated(), IsStaffOrAdmin()]
+        return [permissions.AllowAny()]
+
+    def perform_destroy(self, instance):
+        if instance.issued_passes.exists():
+            instance.is_active = False
+            instance.save(update_fields=['is_active', 'updated_at'])
+        else:
+            instance.delete()
+
+
 class MyMonthlyPassesAPIView(generics.ListAPIView):
     serializer_class = MonthlyPassSerializer
     permission_classes = [permissions.IsAuthenticated]
@@ -249,10 +283,24 @@ class MonthlyPassPurchaseAPIView(APIView):
 
         vehicle_id = serializer.validated_data['vehicle_id']
         lot_id = serializer.validated_data.get('lot_id')
-        pass_type = serializer.validated_data.get('pass_type', MonthlyPass.PASS_TYPE_FULL)
+        plan_id = serializer.validated_data.get('plan_id')
+        pass_type = serializer.validated_data.get('pass_type')
         payment_method = serializer.validated_data.get('payment_method', 'upi')
 
         vehicle = get_object_or_404(Vehicle, pk=vehicle_id, user=request.user)
+
+        if plan_id:
+            plan = MonthlyPassPlan.objects.filter(pk=plan_id, is_active=True).first()
+        else:
+            plan = MonthlyPassPlan.objects.filter(
+                pass_type=pass_type,
+                is_active=True,
+            ).order_by('price', 'pk').first()
+        if not plan:
+            return Response(
+                {'message': 'The selected monthly pass plan is unavailable.'},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
 
         lot = None
         if lot_id:
@@ -262,17 +310,11 @@ class MonthlyPassPurchaseAPIView(APIView):
 
         now = timezone.now()
         start_date = now
-        end_date = now + timedelta(days=30)
-
-        # Configured pass pricing: Full coverage = ₹1499, Discounted 50% = ₹799
-        if pass_type == MonthlyPass.PASS_TYPE_FULL:
-            price = Decimal('1499.00')
-            discount_pct = Decimal('100.00')
-            pass_name = f"All-Access Monthly Pass - {vehicle.license_plate}"
-        else:
-            price = Decimal('799.00')
-            discount_pct = Decimal('50.00')
-            pass_name = f"50% Off Monthly Saver - {vehicle.license_plate}"
+        end_date = now + timedelta(days=plan.duration_days)
+        price = plan.price
+        discount_pct = plan.discount_percent
+        pass_type = plan.pass_type
+        pass_name = f"{plan.name} - {vehicle.license_plate}"
 
         txn_id = f"PASS-SIM-{uuid.uuid4().hex[:12].upper()}"
 
@@ -280,6 +322,7 @@ class MonthlyPassPurchaseAPIView(APIView):
             monthly_pass = MonthlyPass.objects.create(
                 user=request.user,
                 vehicle=vehicle,
+                plan=plan,
                 vehicle_license_plate=vehicle.license_plate,
                 lot=lot,
                 pass_name=pass_name,
@@ -289,7 +332,7 @@ class MonthlyPassPurchaseAPIView(APIView):
                 status=MonthlyPass.STATUS_ACTIVE,
                 start_date=start_date,
                 end_date=end_date,
-                max_bookings=0,  # Unlimited within month
+                max_bookings=plan.max_bookings,
                 usage_count=0,
                 payment_method=payment_method,
                 amount_paid=price,

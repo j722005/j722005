@@ -90,7 +90,7 @@ export function RegisterPage() {
               name="username"
               type="text"
               className="form-control border-slate-300"
-              placeholder="e.g. rahul_driver"
+              placeholder="e.g. yourname"
               value={formData.username}
               onChange={handleChange}
               required

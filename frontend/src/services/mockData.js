@@ -5,33 +5,6 @@
  * All functions in service layers attempt real API requests first, falling back here.
  */
 
-export const MOCK_USER = {
-  id: 1,
-  username: 'rahul_driver',
-  email: 'rahul@example.com',
-  name: 'Rahul Sharma',
-  role: 'customer', // 'customer' | 'staff' | 'admin'
-  phone: '+91 98765 43210',
-};
-
-export const MOCK_STAFF_USER = {
-  id: 2,
-  username: 'staff_karthik',
-  email: 'staff@smartparking.io',
-  name: 'Karthik Raja',
-  role: 'staff',
-  phone: '+91 91234 56789',
-};
-
-export const MOCK_ADMIN_USER = {
-  id: 3,
-  username: 'admin_priya',
-  email: 'admin@smartparking.io',
-  name: 'Priya Sundaram',
-  role: 'admin',
-  phone: '+91 90000 11111',
-};
-
 export const MOCK_PARKING_LOTS = [
   {
     id: 1,
