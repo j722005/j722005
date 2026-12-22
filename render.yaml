@@ -21,10 +21,9 @@ services:
         generateValue: true
       - key: DJANGO_ALLOWED_HOSTS
         value: smart-parking-api-fe0a.onrender.com
+      # Set the Supabase PostgreSQL connection string in Render's environment settings.
       - key: DATABASE_URL
-        fromDatabase:
-          name: smart-parking-db
-          property: connectionString
+        sync: false
       - key: DJANGO_CORS_ALLOWED_ORIGINS
         value: https://smart-parking-frontend-jxxa.onrender.com
       - key: DJANGO_CSRF_TRUSTED_ORIGINS
