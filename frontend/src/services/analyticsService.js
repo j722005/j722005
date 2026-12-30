@@ -85,30 +85,6 @@ export const analyticsService = {
     return this.exportReport('pdf', params);
   },
 
-  /**
-   * Fetch AI/ML Demand Predictions from Django prediction API
-   */
-  async getDemandPredictions(lotId, params = {}) {
-    try {
-      const response = await api.get('/analytics/demand-prediction/', {
-        params: { lot_id: lotId, ...params },
-      });
-      return {
-        available: true,
-        data: response.data,
-      };
-    } catch (error) {
-      return {
-        available: false,
-        status: error.response?.status || 404,
-        message:
-          error.response?.data?.message ||
-          'AI/ML demand prediction endpoint (/api/analytics/demand-prediction/) is not implemented on the Django backend.',
-        insufficientData: error.response?.status === 422 || error.response?.status === 400,
-        modelEvaluation: null,
-      };
-    }
-  },
 };
 
 export default analyticsService;

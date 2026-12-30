@@ -17,7 +17,6 @@ import BookingsPage from './pages/BookingsPage';
 import StaffDashboard from './pages/StaffDashboard';
 import StaffScannerPage from './pages/StaffScannerPage';
 import AdminDashboard from './pages/AdminDashboard';
-import DemandPredictionPage from './pages/DemandPredictionPage';
 import RecommendationsPage from './pages/RecommendationsPage';
 import MyTicketsPage from './pages/MyTicketsPage';
 import CreateTicketPage from './pages/CreateTicketPage';
@@ -98,7 +97,6 @@ export function App() {
         <Route path="/admin" element={<AdminDashboard />} />
         <Route path="/admin/users" element={<AdminUsersPage />} />
         <Route path="/admin/bi" element={<BusinessIntelligenceDashboard />} />
-        <Route path="/admin/predictions" element={<DemandPredictionPage />} />
       </Route>
 
       {/* 404 / Catch-all */}

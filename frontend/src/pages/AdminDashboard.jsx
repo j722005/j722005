@@ -22,7 +22,6 @@ import {
   Download,
   Building,
   RefreshCw,
-  Sparkles,
   Calendar,
   AlertCircle,
   FileSpreadsheet,
@@ -216,7 +215,7 @@ export function AdminDashboard() {
           </p>
         </div>
 
-        {/* Action Controls & AI Link */}
+        {/* Action Controls */}
         <div className="d-flex flex-wrap align-items-center gap-2">
           {/* Link to Advanced BI Dashboard (Feature 7) */}
           <Link
@@ -238,15 +237,6 @@ export function AdminDashboard() {
             className="btn btn-sm btn-outline-secondary rounded-3 px-3 py-1.5 text-xs d-flex align-items-center gap-1.5 shadow-xs"
           >
             <AlertTriangle size={14} className="text-amber-500" /> Disputes
-          </Link>
-
-          {/* Link to AI/ML Demand Prediction */}
-          <Link
-            to="/admin/predictions"
-            className="btn btn-sm btn-outline-purple text-purple rounded-3 px-3 py-1.5 text-xs d-flex align-items-center gap-1.5 shadow-xs"
-            style={{ color: '#7c3aed', borderColor: '#c4b5fd', backgroundColor: '#fbf8ff' }}
-          >
-            <Sparkles size={14} /> AI Demand Forecast
           </Link>
 
           {/* Date Filter Bar */}

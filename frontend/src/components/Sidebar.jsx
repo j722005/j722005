@@ -132,9 +132,6 @@ export function Sidebar({ isOpen, onClose }) {
             <NavLink to="/admin/bi" className={navItemClass} onClick={onClose}>
               <BarChart2 size={18} className="text-emerald-500" /> Business Intelligence
             </NavLink>
-            <NavLink to="/admin/predictions" className={navItemClass} onClick={onClose}>
-              <Sparkles size={18} /> AI Demand Prediction
-            </NavLink>
             <NavLink to="/admin/tickets" className={navItemClass} onClick={onClose}>
               <LifeBuoy size={18} /> Support Analytics
             </NavLink>
